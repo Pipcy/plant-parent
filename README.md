@@ -11,6 +11,9 @@ Plant Parent is a SwiftUI iOS app for keeping a simple record of your plants and
 - Capture progress photos with metadata-derived dates and optional notes
 - Track how many days you have owned each plant
 - Log watering, feeding, and repotting for today or a past date
+- Share a pot across plants so water and feed apply to everyone together
+- Propagate cuttings or divisions with parent lineage preserved
+- Separate plants when repotting out, or join them back into one pot
 - Review and delete care-history entries
 - Store everything locally with SwiftData
 

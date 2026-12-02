@@ -7,7 +7,8 @@ struct PlantParentApp: App {
         let schema = Schema([
             Plant.self,
             CareEvent.self,
-            ProgressPhoto.self
+            ProgressPhoto.self,
+            PlantContainer.self
         ])
 
         do {
@@ -19,8 +20,31 @@ struct PlantParentApp: App {
 
     var body: some Scene {
         WindowGroup {
-            PlantListView()
+            RootView()
         }
         .modelContainer(sharedModelContainer)
+    }
+}
+
+private struct RootView: View {
+    @State private var showSplash = true
+
+    var body: some View {
+        ZStack {
+            PlantListView()
+                .opacity(showSplash ? 0 : 1)
+
+            if showSplash {
+                SplashView()
+                    .transition(.opacity)
+                    .zIndex(1)
+            }
+        }
+        .task {
+            try? await Task.sleep(for: .milliseconds(1400))
+            withAnimation(.easeInOut(duration: 0.45)) {
+                showSplash = false
+            }
+        }
     }
 }

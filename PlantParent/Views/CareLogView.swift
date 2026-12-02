@@ -11,20 +11,32 @@ struct CareLogView: View {
 
     init(plant: Plant, initialType: CareEventType) {
         self.plant = plant
-        _type = State(initialValue: initialType)
+        let initial = CareEventType.careActions.contains(initialType) ? initialType : .water
+        _type = State(initialValue: initial)
     }
 
     var body: some View {
         Form {
             Section("Care Type") {
                 Picker("Care Type", selection: $type) {
-                    ForEach(CareEventType.allCases) { type in
+                    ForEach(CareEventType.careActions) { type in
                         Label(type.title, systemImage: type.systemImage)
                             .tag(type)
                     }
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
+            }
+
+            if type.isSharedCare, plant.sharesPot {
+                Section {
+                    Label(
+                        "This will also log for \(plant.potMates.map(\.name).joined(separator: ", ")) in the same pot.",
+                        systemImage: "square.stack.3d.up"
+                    )
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                }
             }
 
             Section("Date") {
@@ -52,9 +64,7 @@ struct CareLogView: View {
     }
 
     private func save() {
-        let event = CareEvent(type: type, date: date)
-        modelContext.insert(event)
-        plant.careEvents.append(event)
+        PlantRelationshipActions.logCare(type, for: plant, on: date, in: modelContext)
         dismiss()
     }
 }

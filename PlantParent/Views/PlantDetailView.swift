@@ -10,8 +10,12 @@ struct PlantDetailView: View {
     @State private var isEditing = false
     @State private var isLoggingCare = false
     @State private var isAddingProgressPhoto = false
+    @State private var isPropagating = false
+    @State private var isJoiningPot = false
     @State private var logType: CareEventType = .water
     @State private var isConfirmingDelete = false
+    @State private var isConfirmingSeparate = false
+    @State private var isShowingArchiveOptions = false
 
     var body: some View {
         List {
@@ -35,6 +39,24 @@ struct PlantDetailView: View {
                         }
                         Text(ownedText)
                             .foregroundStyle(.secondary)
+                        if plant.origin != .purchased {
+                            Text(plant.origin.title)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(.quaternary, in: Capsule())
+                                .padding(.top, 2)
+                        }
+                        if !plant.isActive {
+                            Text(plant.status.title)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(.quaternary, in: Capsule())
+                                .padding(.top, 4)
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -42,7 +64,72 @@ struct PlantDetailView: View {
                 .listRowBackground(Color.clear)
             }
 
+            if showsRelationships {
+                Section("Relationships") {
+                    if let parent = plant.parentPlant {
+                        labeledPlantLink(
+                            title: "Propagated from",
+                            plant: parent
+                        )
+                    }
+
+                    if plant.sharesPot {
+                        ForEach(plant.potMates) { mate in
+                            labeledPlantLink(
+                                title: "Shares pot with",
+                                plant: mate
+                            )
+                        }
+                    }
+
+                    let activeOffspring = plant.offspring
+                        .filter(\.isActive)
+                        .sorted {
+                            $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
+                        }
+                    ForEach(activeOffspring) { child in
+                        labeledPlantLink(
+                            title: child.origin == .division ? "Division" : "Cutting",
+                            plant: child
+                        )
+                    }
+                }
+            }
+
+            if plant.isActive {
+                Section("Pot & Propagation") {
+                    Button {
+                        isPropagating = true
+                    } label: {
+                        Label("Propagate Cutting…", systemImage: "scissors")
+                    }
+
+                    Button {
+                        isJoiningPot = true
+                    } label: {
+                        Label(
+                            plant.sharesPot ? "Add Plant to This Pot…" : "Join Another Pot…",
+                            systemImage: "square.stack.3d.up"
+                        )
+                    }
+
+                    if plant.sharesPot {
+                        Button(role: .destructive) {
+                            isConfirmingSeparate = true
+                        } label: {
+                            Label("Separate from Pot", systemImage: "arrow.triangle.branch")
+                        }
+                    }
+                }
+            }
+
             Section("Care") {
+                if plant.sharesPot {
+                    Text("Water and feed apply to everyone in this pot.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
                 VStack(spacing: 12) {
                     careButton(for: .water, color: .blue)
 
@@ -121,8 +208,44 @@ struct PlantDetailView: View {
             }
 
             Section("Plant Details") {
+                LabeledContent("Location") {
+                    HStack(spacing: 6) {
+                        Image(systemName: plant.location.systemImage)
+                        Text(plant.location.title)
+                    }
+                    .foregroundStyle(.secondary)
+                }
+
+                LabeledContent("Origin") {
+                    Text(plant.origin.title)
+                }
+
+                if !plant.isActive {
+                    LabeledContent("Status") {
+                        Text(plant.status.title)
+                    }
+
+                    if let statusChangedOn = plant.statusChangedOn {
+                        LabeledContent(plant.isDeleted ? "Deleted On" : "Archived On") {
+                            Text(
+                                statusChangedOn,
+                                format: .dateTime.month(.abbreviated).day().year()
+                            )
+                        }
+                    }
+                }
+
                 LabeledContent("Date Acquired") {
                     Text(plant.acquiredOn, format: .dateTime.month(.abbreviated).day().year())
+                }
+
+                if let propagatedOn = plant.propagatedOn {
+                    LabeledContent(plant.origin == .division ? "Divided On" : "Propagated On") {
+                        Text(
+                            propagatedOn,
+                            format: .dateTime.month(.abbreviated).day().year()
+                        )
+                    }
                 }
 
                 if let purchasePrice = plant.purchasePrice {
@@ -136,8 +259,44 @@ struct PlantDetailView: View {
             }
 
             Section {
-                Button("Delete Plant", role: .destructive) {
-                    isConfirmingDelete = true
+                if plant.isActive {
+                    Button("Move to Archive…") {
+                        isShowingArchiveOptions = true
+                    }
+
+                    Button("Delete Plant", role: .destructive) {
+                        isConfirmingDelete = true
+                    }
+                } else if plant.isDeleted {
+                    Button("Restore to Collection") {
+                        plant.restoreToCollection()
+                        dismiss()
+                    }
+
+                    Button("Delete Forever", role: .destructive) {
+                        isConfirmingDelete = true
+                    }
+                } else {
+                    Button("Restore to Collection") {
+                        plant.restoreToCollection()
+                        dismiss()
+                    }
+
+                    Picker(
+                        "Location",
+                        selection: Binding(
+                            get: { plant.location },
+                            set: { plant.location = $0 }
+                        )
+                    ) {
+                        ForEach(PlantLocation.allCases) { location in
+                            Text(location.title).tag(location)
+                        }
+                    }
+
+                    Button("Delete Plant", role: .destructive) {
+                        isConfirmingDelete = true
+                    }
                 }
             }
         }
@@ -165,18 +324,74 @@ struct PlantDetailView: View {
                 ProgressPhotoFormView(plant: plant)
             }
         }
+        .sheet(isPresented: $isPropagating) {
+            NavigationStack {
+                PropagatePlantView(source: plant)
+            }
+        }
+        .sheet(isPresented: $isJoiningPot) {
+            NavigationStack {
+                JoinPotView(plant: plant)
+            }
+        }
         .confirmationDialog(
-            "Delete \(plant.name)?",
+            plant.isDeleted ? "Delete \(plant.name) forever?" : "Delete \(plant.name)?",
             isPresented: $isConfirmingDelete,
             titleVisibility: .visible
         ) {
-            Button("Delete Plant", role: .destructive) {
-                modelContext.delete(plant)
-                dismiss()
+            if plant.isDeleted {
+                Button("Delete Forever", role: .destructive) {
+                    let container = plant.container
+                    modelContext.delete(plant)
+                    if let container {
+                        PlantRelationshipActions.cleanupIfEmpty(container, in: modelContext)
+                    }
+                    dismiss()
+                }
+            } else {
+                Button("Move to Recently Deleted", role: .destructive) {
+                    plant.moveToTrash()
+                    dismiss()
+                }
             }
         } message: {
-            Text("This also deletes all of its care history. This action cannot be undone.")
+            if plant.isDeleted {
+                Text("This also deletes all of its care history and progress photos. This cannot be undone.")
+            } else {
+                Text("The plant moves to Recently Deleted in Archive. You can restore it later.")
+            }
         }
+        .confirmationDialog(
+            "Separate \(plant.name) from pot?",
+            isPresented: $isConfirmingSeparate,
+            titleVisibility: .visible
+        ) {
+            Button("Separate") {
+                PlantRelationshipActions.separate(plant, in: modelContext)
+            }
+        } message: {
+            Text("This plant will get its own care schedule. Timeline and photos stay with it.")
+        }
+        .confirmationDialog(
+            "Move \(plant.name) to Archive",
+            isPresented: $isShowingArchiveOptions,
+            titleVisibility: .visible
+        ) {
+            ForEach(PlantStatus.archiveCases) { status in
+                Button(status.title) {
+                    plant.archive(as: status)
+                    dismiss()
+                }
+            }
+        } message: {
+            Text("Choose why this plant is leaving your active collection. You can restore it later from Archive.")
+        }
+    }
+
+    private var showsRelationships: Bool {
+        plant.parentPlant != nil
+            || plant.sharesPot
+            || plant.offspring.contains(where: \.isActive)
     }
 
     private var sortedEvents: [CareEvent] {
@@ -190,6 +405,20 @@ struct PlantDetailView: View {
 
     private var currencyCode: String {
         Locale.current.currency?.identifier ?? "USD"
+    }
+
+    private func labeledPlantLink(title: String, plant related: Plant) -> some View {
+        NavigationLink {
+            PlantDetailView(plant: related)
+        } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(related.name)
+                    .foregroundStyle(.primary)
+            }
+        }
     }
 
     private func careButton(for type: CareEventType, color: Color) -> some View {
@@ -207,7 +436,11 @@ struct PlantDetailView: View {
         }
         .buttonStyle(.borderedProminent)
         .tint(careButtonBackground)
-        .accessibilityHint("Logs this care action for today")
+        .accessibilityHint(
+            type.isSharedCare && plant.sharesPot
+                ? "Logs this care for today for everyone in the pot"
+                : "Logs this care action for today"
+        )
     }
 
     private var careButtonBackground: Color {
@@ -223,7 +456,7 @@ struct PlantDetailView: View {
             Label(type.pastTenseTitle, systemImage: type.systemImage)
             Spacer()
             if let date = plant.latestEvent(of: type)?.date {
-                Text(date, format: .dateTime.month(.abbreviated).day().year())
+                Text(daysAgoText(from: date))
                     .foregroundStyle(.secondary)
             } else {
                 Text("Never")
@@ -232,10 +465,20 @@ struct PlantDetailView: View {
         }
     }
 
+    private func daysAgoText(from date: Date, calendar: Calendar = .current) -> String {
+        let start = calendar.startOfDay(for: date)
+        let end = calendar.startOfDay(for: .now)
+        let days = max(0, calendar.dateComponents([.day], from: start, to: end).day ?? 0)
+
+        switch days {
+        case 0: return "Today"
+        case 1: return "1 day ago"
+        default: return "\(days) days ago"
+        }
+    }
+
     private func log(_ type: CareEventType, on date: Date) {
-        let event = CareEvent(type: type, date: date)
-        modelContext.insert(event)
-        plant.careEvents.append(event)
+        PlantRelationshipActions.logCare(type, for: plant, on: date, in: modelContext)
     }
 }
 
@@ -244,11 +487,18 @@ private struct CareEventRow: View {
 
     var body: some View {
         Label {
-            HStack {
-                Text(event.type.pastTenseTitle)
-                Spacer()
-                Text(event.date, format: .dateTime.month(.abbreviated).day().year())
-                    .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack {
+                    Text(event.type.pastTenseTitle)
+                    Spacer()
+                    Text(event.date, format: .dateTime.month(.abbreviated).day().year())
+                        .foregroundStyle(.secondary)
+                }
+                if !event.notes.isEmpty {
+                    Text(event.notes)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         } icon: {
             Image(systemName: event.type.systemImage)
@@ -261,6 +511,9 @@ private struct CareEventRow: View {
         case .water: .blue
         case .fertilize: .green
         case .repot: .orange
+        case .propagate: .purple
+        case .separate: .indigo
+        case .join: .teal
         }
     }
 }

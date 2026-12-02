@@ -19,6 +19,15 @@ struct ProgressPhotoFormView: View {
         UIImagePickerController.isSourceTypeAvailable(.camera)
     }
 
+    /// The most recent existing progress photo, downsized for use as a camera alignment overlay.
+    private var previousPhotoImage: UIImage? {
+        guard let latest = plant.progressPhotos.max(by: { $0.capturedOn < $1.capturedOn }),
+              let image = UIImage(data: latest.imageData) else {
+            return nil
+        }
+        return image.preparingThumbnail(of: CGSize(width: 1600, height: 1600)) ?? image
+    }
+
     var body: some View {
         Form {
             Section {
@@ -101,7 +110,7 @@ struct ProgressPhotoFormView: View {
             loadSelectedPhoto()
         }
         .fullScreenCover(isPresented: $isShowingCamera) {
-            CameraPicker { image, metadataDate in
+            CameraPicker(referenceImage: previousPhotoImage) { image, metadataDate in
                 imageData = image.jpegData(compressionQuality: 0.85)
                 if let metadataDate {
                     capturedOn = metadataDate

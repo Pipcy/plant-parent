@@ -8,15 +8,23 @@
 
 /* Begin PBXBuildFile section */
 		032D034A269C9BCA423F022D /* PlantPhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0AED6E0F3CF6F1775FAB05 /* PlantPhotoView.swift */; };
+		B4E08D2C91FA4A77C3B6E501 /* PlantAssociationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7C31A9E4B2D48C0A6E15D83 /* PlantAssociationView.swift */; };
+		C91F4E2A7B8D40E1A2C35F60 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8A14B6C9E2F4A71B0C85D24 /* SplashView.swift */; };
 		06B8872349BEDA49BFBF3F20 /* PlantParentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8FCD6E0F0BF0F101FFC2A0 /* PlantParentApp.swift */; };
+		0CBAECC71EA2E7179F536D72 /* PropagatePlantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 408E8AE22152B6C50FDE3CDD /* PropagatePlantView.swift */; };
 		14F9A4F2C9A89B1B0096D137 /* PlantFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC745BFC76BA0ECA786A27C /* PlantFormView.swift */; };
+		16C169B3DEBAC265AAEE9FA8 /* PlantOrigin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E13CB61300FB92775C78DFB /* PlantOrigin.swift */; };
+		1961946D89CB24B15D1561C4 /* ArchiveListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28EE13BC1E25044D58BD3FB3 /* ArchiveListView.swift */; };
 		1BC5363A9C2D3CEF31B01AD4 /* PlantTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6588D6C71D05D97E212F659F /* PlantTests.swift */; };
 		27902682A6E081CE5B27ADE0 /* PlantListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E520A65417EC9CBB711C5708 /* PlantListView.swift */; };
 		289A73E26E69DEA066638671 /* ProgressPhotoFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9725201AD8554CCC066584B3 /* ProgressPhotoFormView.swift */; };
 		3C1AAEA71E5AD7AD0F7BDF9C /* Plant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 636651C01B714B3EF2E39A58 /* Plant.swift */; };
+		4478358087C8BDC0E7C5C22D /* JoinPotView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15BB79C4D9D7C5A47360B0A8 /* JoinPotView.swift */; };
 		77ADC06D20CF4DF0C75DB7C2 /* CareLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A477F85B59636FE9DF9D5A6F /* CareLogView.swift */; };
 		7A28E5617058688AC23AD732 /* PlantRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3D45DA40DA065076C4D54A /* PlantRowView.swift */; };
 		7E828C8F3B0231ED4DF99E88 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEABF5557B478CD8C89C81C7 /* CameraPicker.swift */; };
+		9B8408B389CB5054A573E456 /* PlantContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31F99910A87A93957C228DE /* PlantContainer.swift */; };
+		A576D5205A4E4BEE52DFE1F6 /* PlantRelationshipActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18A0664114EAC9BDAB78575 /* PlantRelationshipActions.swift */; };
 		A8D4F19F405C1B788D0473DE /* ProgressPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D6DB1AA35EFA4324FEF1A7 /* ProgressPhoto.swift */; };
 		B6E9E95FC7DDFFD3D80B08A4 /* CareEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148F817741542615BC8305F0 /* CareEvent.swift */; };
 		C0141CEB6C4BE42ACDE0554F /* PlantDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F53C59BD5FE651053E4B3EF /* PlantDetailView.swift */; };
@@ -37,10 +45,17 @@
 
 /* Begin PBXFileReference section */
 		148F817741542615BC8305F0 /* CareEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareEvent.swift; sourceTree = "<group>"; };
+		15BB79C4D9D7C5A47360B0A8 /* JoinPotView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinPotView.swift; sourceTree = "<group>"; };
+		28EE13BC1E25044D58BD3FB3 /* ArchiveListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveListView.swift; sourceTree = "<group>"; };
+		F7C31A9E4B2D48C0A6E15D83 /* PlantAssociationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantAssociationView.swift; sourceTree = "<group>"; };
+		D8A14B6C9E2F4A71B0C85D24 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		E1B27C9A4D8F4E6B9A12C0D3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		2F3D45DA40DA065076C4D54A /* PlantRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantRowView.swift; sourceTree = "<group>"; };
 		3CC745BFC76BA0ECA786A27C /* PlantFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantFormView.swift; sourceTree = "<group>"; };
 		3EA087710EB926AC43775CBE /* PlantParentTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PlantParentTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		408E8AE22152B6C50FDE3CDD /* PropagatePlantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PropagatePlantView.swift; sourceTree = "<group>"; };
 		4BBC8DCA9DC45A36392D4B0A /* ProgressPhotoGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressPhotoGalleryView.swift; sourceTree = "<group>"; };
+		5E13CB61300FB92775C78DFB /* PlantOrigin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantOrigin.swift; sourceTree = "<group>"; };
 		636651C01B714B3EF2E39A58 /* Plant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plant.swift; sourceTree = "<group>"; };
 		63D6DB1AA35EFA4324FEF1A7 /* ProgressPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressPhoto.swift; sourceTree = "<group>"; };
 		6588D6C71D05D97E212F659F /* PlantTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantTests.swift; sourceTree = "<group>"; };
@@ -48,9 +63,11 @@
 		8A0AED6E0F3CF6F1775FAB05 /* PlantPhotoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantPhotoView.swift; sourceTree = "<group>"; };
 		9725201AD8554CCC066584B3 /* ProgressPhotoFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressPhotoFormView.swift; sourceTree = "<group>"; };
 		9F53C59BD5FE651053E4B3EF /* PlantDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantDetailView.swift; sourceTree = "<group>"; };
+		A18A0664114EAC9BDAB78575 /* PlantRelationshipActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantRelationshipActions.swift; sourceTree = "<group>"; };
 		A477F85B59636FE9DF9D5A6F /* CareLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CareLogView.swift; sourceTree = "<group>"; };
 		B0A031E8CEF13444E934729C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DC8FCD6E0F0BF0F101FFC2A0 /* PlantParentApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantParentApp.swift; sourceTree = "<group>"; };
+		E31F99910A87A93957C228DE /* PlantContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantContainer.swift; sourceTree = "<group>"; };
 		E520A65417EC9CBB711C5708 /* PlantListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantListView.swift; sourceTree = "<group>"; };
 		EAF0D9972E99493F0BB3D17D /* ImageMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageMetadata.swift; sourceTree = "<group>"; };
 		EEABF5557B478CD8C89C81C7 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
@@ -85,8 +102,12 @@
 		A66BF90E807A31F1884ECD0C /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				28EE13BC1E25044D58BD3FB3 /* ArchiveListView.swift */,
+				F7C31A9E4B2D48C0A6E15D83 /* PlantAssociationView.swift */,
+				D8A14B6C9E2F4A71B0C85D24 /* SplashView.swift */,
 				EEABF5557B478CD8C89C81C7 /* CameraPicker.swift */,
 				A477F85B59636FE9DF9D5A6F /* CareLogView.swift */,
+				15BB79C4D9D7C5A47360B0A8 /* JoinPotView.swift */,
 				9F53C59BD5FE651053E4B3EF /* PlantDetailView.swift */,
 				3CC745BFC76BA0ECA786A27C /* PlantFormView.swift */,
 				E520A65417EC9CBB711C5708 /* PlantListView.swift */,
@@ -94,6 +115,7 @@
 				2F3D45DA40DA065076C4D54A /* PlantRowView.swift */,
 				9725201AD8554CCC066584B3 /* ProgressPhotoFormView.swift */,
 				4BBC8DCA9DC45A36392D4B0A /* ProgressPhotoGalleryView.swift */,
+				408E8AE22152B6C50FDE3CDD /* PropagatePlantView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -103,9 +125,19 @@
 			children = (
 				148F817741542615BC8305F0 /* CareEvent.swift */,
 				636651C01B714B3EF2E39A58 /* Plant.swift */,
+				E31F99910A87A93957C228DE /* PlantContainer.swift */,
+				5E13CB61300FB92775C78DFB /* PlantOrigin.swift */,
 				63D6DB1AA35EFA4324FEF1A7 /* ProgressPhoto.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		BCD8B852D4DFA7677565AE7C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A18A0664114EAC9BDAB78575 /* PlantRelationshipActions.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		D0B6FB9466A7BAF768984E15 /* Products */ = {
@@ -121,8 +153,10 @@
 			isa = PBXGroup;
 			children = (
 				B0A031E8CEF13444E934729C /* Assets.xcassets */,
+				E1B27C9A4D8F4E6B9A12C0D3 /* Info.plist */,
 				DC8FCD6E0F0BF0F101FFC2A0 /* PlantParentApp.swift */,
 				AB3163938FFDACBEFD4F6A82 /* Models */,
+				BCD8B852D4DFA7677565AE7C /* Services */,
 				0913AFC0DD7DF9070C090ECF /* Utilities */,
 				A66BF90E807A31F1884ECD0C /* Views */,
 			);
@@ -213,20 +247,28 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1961946D89CB24B15D1561C4 /* ArchiveListView.swift in Sources */,
+				B4E08D2C91FA4A77C3B6E501 /* PlantAssociationView.swift in Sources */,
+				C91F4E2A7B8D40E1A2C35F60 /* SplashView.swift in Sources */,
 				7E828C8F3B0231ED4DF99E88 /* CameraPicker.swift in Sources */,
 				B6E9E95FC7DDFFD3D80B08A4 /* CareEvent.swift in Sources */,
 				77ADC06D20CF4DF0C75DB7C2 /* CareLogView.swift in Sources */,
 				C7C89C181E7C8CDED6DC2B53 /* ImageMetadata.swift in Sources */,
+				4478358087C8BDC0E7C5C22D /* JoinPotView.swift in Sources */,
 				3C1AAEA71E5AD7AD0F7BDF9C /* Plant.swift in Sources */,
+				9B8408B389CB5054A573E456 /* PlantContainer.swift in Sources */,
 				C0141CEB6C4BE42ACDE0554F /* PlantDetailView.swift in Sources */,
 				14F9A4F2C9A89B1B0096D137 /* PlantFormView.swift in Sources */,
 				27902682A6E081CE5B27ADE0 /* PlantListView.swift in Sources */,
+				16C169B3DEBAC265AAEE9FA8 /* PlantOrigin.swift in Sources */,
 				06B8872349BEDA49BFBF3F20 /* PlantParentApp.swift in Sources */,
 				032D034A269C9BCA423F022D /* PlantPhotoView.swift in Sources */,
+				A576D5205A4E4BEE52DFE1F6 /* PlantRelationshipActions.swift in Sources */,
 				7A28E5617058688AC23AD732 /* PlantRowView.swift in Sources */,
 				A8D4F19F405C1B788D0473DE /* ProgressPhoto.swift in Sources */,
 				289A73E26E69DEA066638671 /* ProgressPhotoFormView.swift in Sources */,
 				FED704F1C559D9B25B284A8F /* ProgressPhotoGalleryView.swift in Sources */,
+				0CBAECC71EA2E7179F536D72 /* PropagatePlantView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -331,10 +373,10 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = LURJ69YS93;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlantParent/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Plant Parent";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take progress photos of your plants.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose a photo for your plant.";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -370,10 +412,10 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = LURJ69YS93;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlantParent/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Plant Parent";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take progress photos of your plants.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose a photo for your plant.";
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

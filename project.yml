@@ -17,8 +17,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.joharper.PlantParent
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: PlantParent/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Plant Parent
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_NSCameraUsageDescription: Take progress photos of your plants.
         INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Choose a photo for your plant.
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
